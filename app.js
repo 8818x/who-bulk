@@ -7,14 +7,24 @@ const viewerCaption = document.querySelector('#viewer-caption');
 let items = [];
 let visible = [];
 let current = -1;
+let imageBase = '';
 
 const pad = (n) => String(n).padStart(2, '0');
 const label = (tag) => tag.charAt(0).toUpperCase() + tag.slice(1);
+/** Absolute CDN origin when site.json sets imageBase; otherwise the paths stay local. */
+const asset = (path) => (imageBase ? `${imageBase.replace(/\/+$/, '')}/${path}` : path);
 
 async function load() {
-  const response = await fetch('./manifest.json');
-  if (!response.ok) throw new Error('Cannot load manifest.json');
-  const manifest = await response.json();
+  const [manifestResponse, siteResponse] = await Promise.all([
+    fetch('./manifest.json'),
+    fetch('./site.json').catch(() => null),
+  ]);
+  if (!manifestResponse.ok) throw new Error('Cannot load manifest.json');
+  if (siteResponse?.ok) {
+    const site = await siteResponse.json().catch(() => ({}));
+    imageBase = typeof site.imageBase === 'string' ? site.imageBase.trim() : '';
+  }
+  const manifest = await manifestResponse.json();
   items = manifest.items ?? [];
   renderFilters();
   applyFilter('all');
@@ -70,7 +80,7 @@ function renderGallery() {
     const photo = document.createElement('span');
     photo.className = 'puppet-photo';
     const image = document.createElement('img');
-    image.src = item.thumb;
+    image.src = asset(item.thumb);
     image.alt = item.title || item.id;
     image.loading = 'lazy';
     image.decoding = 'async';
@@ -101,7 +111,7 @@ function open(index) {
 function showCurrent() {
   const item = visible[current];
   if (!item) return;
-  viewerImage.src = item.file;
+  viewerImage.src = asset(item.file);
   viewerImage.alt = item.title || item.id;
   viewerCaption.textContent = `${pad(current + 1)} / ${pad(visible.length)} · ${item.title || item.id}`;
 }
