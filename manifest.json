@@ -2,48 +2,88 @@
   "items": [
     {
       "id": "sakon/primmie",
-      "file": "images/sakon/primmie.webp",
-      "thumb": "images/sakon/thumbs/primmie.webp",
+      "w": 1400,
+      "h": 1750,
       "title": "Primmie",
       "tags": [
         "sakon"
+      ],
+      "thumb": [
+        "images/sakon/thumbs/primmie.webp",
+        "images/sakon/thumbs/primmie.avif"
+      ],
+      "full": [
+        "images/sakon/primmie.webp",
+        "images/sakon/primmie.avif"
       ],
       "base": true
     },
     {
       "id": "sakon/ayanosakon",
-      "file": "images/sakon/ayanosakon.webp",
-      "thumb": "images/sakon/thumbs/ayanosakon.webp",
+      "w": 1400,
+      "h": 1750,
       "title": "Ayanosakon",
       "tags": [
         "sakon"
+      ],
+      "thumb": [
+        "images/sakon/thumbs/ayanosakon.webp",
+        "images/sakon/thumbs/ayanosakon.avif"
+      ],
+      "full": [
+        "images/sakon/ayanosakon.webp",
+        "images/sakon/ayanosakon.avif"
       ]
     },
     {
       "id": "sakon/sakondere",
-      "file": "images/sakon/sakondere.webp",
-      "thumb": "images/sakon/thumbs/sakondere.webp",
+      "w": 1400,
+      "h": 1752,
       "title": "Sakondere",
       "tags": [
         "sakon"
+      ],
+      "thumb": [
+        "images/sakon/thumbs/sakondere.webp",
+        "images/sakon/thumbs/sakondere.avif"
+      ],
+      "full": [
+        "images/sakon/sakondere.webp",
+        "images/sakon/sakondere.avif"
       ]
     },
     {
       "id": "sakon/sakoneki",
-      "file": "images/sakon/sakoneki.webp",
-      "thumb": "images/sakon/thumbs/sakoneki.webp",
+      "w": 1400,
+      "h": 1750,
       "title": "Sakoneki",
       "tags": [
         "sakon"
+      ],
+      "thumb": [
+        "images/sakon/thumbs/sakoneki.webp",
+        "images/sakon/thumbs/sakoneki.avif"
+      ],
+      "full": [
+        "images/sakon/sakoneki.webp",
+        "images/sakon/sakoneki.avif"
       ]
     },
     {
       "id": "sakon/sakontino",
-      "file": "images/sakon/sakontino.webp",
-      "thumb": "images/sakon/thumbs/sakontino.webp",
+      "w": 1400,
+      "h": 1750,
       "title": "Sakontino",
       "tags": [
         "sakon"
+      ],
+      "thumb": [
+        "images/sakon/thumbs/sakontino.webp",
+        "images/sakon/thumbs/sakontino.avif"
+      ],
+      "full": [
+        "images/sakon/sakontino.webp",
+        "images/sakon/sakontino.avif"
       ]
     }
   ]
