@@ -130,7 +130,16 @@ function injectPreloads(items) {
 
 function main() {
   checkTools();
+  // sources/ is gitignored, so a fresh clone has derivatives but no inputs. Without this guard
+  // the build would happily write an empty manifest over the committed one and prunes nothing
+  // back — a destructive no-op that looks like success.
+  if (!existsDir(sourceRoot)) {
+    throw new Error('sources/ is missing. It is gitignored and never published; restore it before building, or the committed manifest would be erased.');
+  }
   const rows = collect();
+  if (!rows.length) {
+    throw new Error('sources/ contains no images. Refusing to write an empty manifest.');
+  }
   const items = [];
   const written = new Map();
   for (const row of rows) {
